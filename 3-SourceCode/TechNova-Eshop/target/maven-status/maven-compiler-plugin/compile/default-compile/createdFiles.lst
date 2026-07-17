@@ -1,0 +1,7 @@
+com\technova\eshop\dto\ProductDTO.class
+com\technova\eshop\entity\Product.class
+com\technova\eshop\TechNovaApplication.class
+com\technova\eshop\entity\Role.class
+com\technova\eshop\config\SecurityConfig.class
+com\technova\eshop\controller\ProductController.class
+com\technova\eshop\entity\User.class

@@ -1,0 +1,50 @@
+erDiagram
+    USERS {
+        Long id PK
+        String username
+        String password
+        String email
+        String fullName
+        Boolean isActive
+    }
+
+    ROLES {
+        Long id PK
+        String roleName "USER, STAFF, MANAGER"
+    }
+
+    USER_ROLES {
+        Long user_id FK
+        Long role_id FK
+    }
+
+    PRODUCTS {
+        Long id PK
+        String name
+        String description
+        Double price
+        Integer stockQuantity
+    }
+
+    ORDERS {
+        Long id PK
+        Long user_id FK
+        Double totalAmount
+        String status "PENDING, COMPLETED, CANCELLED"
+        DateTime createdAt
+    }
+
+    ORDER_ITEMS {
+        Long id PK
+        Long order_id FK
+        Long product_id FK
+        Integer quantity
+        Double price
+    }
+
+    %% Relationships
+    USERS ||--o{ USER_ROLES : has
+    ROLES ||--o{ USER_ROLES : has
+    USERS ||--o{ ORDERS : places
+    ORDERS ||--o{ ORDER_ITEMS : contains
+    PRODUCTS ||--o{ ORDER_ITEMS : "added to"

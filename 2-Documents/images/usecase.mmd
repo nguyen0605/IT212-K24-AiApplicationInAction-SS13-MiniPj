@@ -1,0 +1,46 @@
+graph TD;
+    %% Actors
+    Customer((Khách hàng))
+    Staff((Nhân viên kho))
+    Manager((Quản lý))
+
+    %% System Boundary
+    subgraph TechNova E-Shop
+        %% Public/Customer Use Cases
+        UC1[Xem sản phẩm]
+        UC2[Đăng ký tài khoản]
+        UC3[Đăng nhập]
+        UC4[Quản lý giỏ hàng]
+        UC5[Thanh toán]
+
+        %% Staff Use Cases
+        UC6[Thêm sản phẩm]
+        UC7[Sửa sản phẩm]
+        UC8[Xóa sản phẩm]
+
+        %% Manager Use Cases
+        UC9[Xem thống kê doanh thu]
+        UC10[Cấp quyền nhân viên]
+    end
+
+    %% Relationships
+    Customer --> UC1
+    Customer --> UC2
+    Customer --> UC3
+    Customer --> UC4
+    Customer --> UC5
+    
+    UC4 -.->|include| UC3
+    UC5 -.->|include| UC3
+
+    Staff --> UC3
+    Staff --> UC6
+    Staff --> UC7
+    Staff --> UC8
+
+    Manager --> UC3
+    Manager --> UC9
+    Manager --> UC10
+    Manager --> UC6
+    Manager --> UC7
+    Manager --> UC8
